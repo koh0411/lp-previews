@@ -1,0 +1,147 @@
+:root{
+--bar-height:102px;
+--color-accent:#BFE3F5;
+--color-accent-pale:#DCEFFA;
+--color-accent-soft:#E6F4FB;
+--color-bar-bg:#fffffffa;
+--color-bg-1:#E3F2FA;
+--color-bg-2:#FFFFFF;
+--color-bg-3:#FDEEF3;
+--color-border-strong:#BFC6CC;
+--color-check-border:#B6CEDB;
+--color-cta:#111111;
+--color-cta-text:#FFFFFF;
+--color-dot:#82B8D633;
+--color-frame-border:#FFFFFF;
+--color-ink:#23272B;
+--color-line:#E0EAF0;
+--color-line-soft:#DCE7EE;
+--color-main:#23272B;
+--color-main-dark:#182735;
+--color-muted:#58788A;
+--color-on-dark:#FFFFFF;
+--color-paper:#FFFFFF;
+--color-pink-pale:#FCE0EC;
+--color-pink-soft:#FBE1EC;
+--color-section-alt:#F5F9FB;
+--color-text:#30353A;
+--ease:cubic-bezier(.16,1,.3,1);
+--font-base:"Noto Sans JP","Hiragino Sans","游ゴシック",Meiryo,sans-serif;
+--font-h1:clamp(25px,7.5vw,64px);
+--font-h2:clamp(19px,5.35vw,36px);
+--font-weight-body:400;
+--font-weight-head:800;
+--line-height:1.9;
+--motion-hero-duration:28s;
+--motion-page-duration:40s;
+--motion-scale:1.06;
+--motion-zoom-duration:8s;
+--radius-button:999px;
+--radius-card:20px;
+--radius-frame:30px;
+--shadow-bar:0 -8px 30px #18273512;
+--shadow-button:0 8px 18px #0000002b;
+--shadow-card:0 12px 32px #18273514;
+--shadow-frame:0 24px 60px #18273521;
+--shadow-link:0 6px 16px #18273517;
+--shadow-photo:0 16px 36px #18273522;
+--space-section:84px;
+--space-section-mobile:72px;
+--tap-min:48px;
+--transition-ui:.25s;
+}
+/* ブロック方式 シンプルプリセット用CSS（Show Up コピー型、SHOWUP_COPY_SPEC.md 準拠）。
+   装飾は少なく、白または濃色の平たい面＋アクセント1色。写真が主役。
+   グラデーション装飾・窓枠フレーム・背景モーションは入れない。
+   色・寸法はすべてCSS変数経由（直書き禁止、組み立て器が検査）。
+   変数は themes.json / brand 導出と共通（base.css と同じ変数名を使う）。 */
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-paper);color:var(--color-text);font:var(--font-weight-body) 16px/var(--line-height) var(--font-base)}
+.wrap{width:min(92%,1080px);margin:auto}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+h1,h2,h3,strong{color:var(--color-ink);font-weight:var(--font-weight-head);line-height:1.5}
+svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.banner{background:var(--color-cta);color:var(--color-cta-text);text-align:center;padding:6px 12px;font-size:clamp(11px,3.2vw,14px);font-weight:500}
+/* ヘッダー（S02） */
+.s-header{border-bottom:1px solid var(--color-line)}
+.s-header-in{display:flex;align-items:center;gap:20px;padding:14px 0}
+.s-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--color-ink)}
+.s-logo-mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:var(--color-cta);color:var(--color-cta-text);flex:none}
+.s-logo-mark svg{width:26px;height:26px}
+.s-logo-name{font-size:clamp(17px,4.6vw,22px);font-weight:900;color:var(--color-ink)}
+.s-nav{display:none;gap:22px;margin-left:auto}
+@media(min-width:800px){.s-nav{display:flex}}
+.s-nav a{color:var(--color-text);text-decoration:none;font-weight:700;font-size:15px}
+.s-call{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:var(--tap-min);padding:8px 22px;border-radius:var(--radius-button);background:var(--color-cta);color:var(--color-cta-text);text-decoration:none;font-weight:800;box-shadow:var(--shadow-card);transition:opacity var(--transition-ui) var(--ease)}
+.s-nav + .s-call{margin-left:0}
+.s-call:hover{opacity:.92}
+.s-call svg{fill:currentColor;stroke:none}
+.s-call.big{min-height:60px;padding:12px 30px;font-size:19px}
+/* ヒーロー（S03、型B: 左右分割・写真主役） */
+.s-hero{padding:56px 0 64px}
+.s-hero-in{display:grid;gap:32px;align-items:center}
+@media(min-width:900px){.s-hero-in{grid-template-columns:1fr 1.08fr}}
+.s-badge{display:inline-block;background:var(--color-accent-soft);color:var(--color-ink);border-radius:var(--radius-button);padding:4px 14px;font-size:13.5px;font-weight:700;margin-bottom:18px}
+h1{font-size:var(--font-h1);font-weight:900;letter-spacing:.02em;line-height:1.4}
+.s-h1-area{display:block}
+.s-accent{color:var(--color-cta)}
+.s-hero-sub{margin-top:18px;font-size:clamp(15px,2vw,17.5px);font-weight:500}
+.s-hero-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px}
+.s-hero-cta .s-call{margin-left:0}
+.s-hero-tel{font-size:13.5px;line-height:1.5;color:var(--color-muted)}
+.s-hero-tel a{color:var(--color-ink);font-size:19px;font-weight:800;text-decoration:none}
+.s-hero-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius-card);box-shadow:var(--shadow-photo)}
+.s-hero-photo figcaption{font-size:12px;line-height:1.6;color:var(--color-muted);padding-top:8px;text-align:center}
+/* 特徴カード（S04） */
+.s-features{padding:0 0 8px}
+.s-feature-grid{display:grid;gap:18px}
+@media(min-width:800px){.s-feature-grid{grid-template-columns:repeat(3,1fr)}}
+.s-feature{background:var(--color-paper);border:1px solid var(--color-line);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:24px}
+.s-feature-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--color-accent-soft);color:var(--color-ink);margin-bottom:14px}
+.s-feature-icon svg{width:24px;height:24px}
+.s-feature h3{font-size:18.5px;margin-bottom:8px}
+.s-feature p{font-size:14.5px}
+/* セクション共通 */
+.s-section{padding:var(--space-section) 0}
+.s-section.alt{background:var(--color-section-alt)}
+.s-head{margin-bottom:32px}
+.s-en{font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--color-muted)}
+.s-head h2{font-size:clamp(23px,5vw,30px);margin-top:4px}
+/* サービス（S05） */
+.s-service-grid{display:grid;gap:18px}
+@media(min-width:800px){.s-service-grid{grid-template-columns:1fr 1fr}}
+.s-service{display:flex;gap:16px;background:var(--color-paper);border:1px solid var(--color-line);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:24px}
+.s-service-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--color-accent-soft);color:var(--color-ink);flex:none}
+.s-service-icon svg{width:24px;height:24px}
+.s-service h3{font-size:18px;margin-bottom:6px}
+.s-service p{font-size:14.5px}
+/* 料金（S07、金額は表示例明記の区画にだけ置く） */
+.s-example-tag{display:inline-block;background:var(--color-accent-soft);color:var(--color-ink);border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px;margin-bottom:20px}
+.s-price-list{border-top:1px solid var(--color-line)}
+.s-price-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 4px;border-bottom:1px solid var(--color-line)}
+.s-price-row strong{color:var(--color-main-dark);font-size:21px}
+.s-note{margin-top:18px;font-size:14px;color:var(--color-muted)}
+/* 会社情報（S11） */
+.s-area-label{font-size:clamp(17px,4vw,21px);margin-bottom:14px}
+.s-copy{max-width:760px}
+/* 口コミ（S09、評価サマリーのみ） */
+.s-review-card{background:var(--color-paper);border:1px solid var(--color-line);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:26px}
+.s-score{font-size:clamp(17px,4vw,20px);font-weight:800;color:var(--color-ink)}
+.s-review-card .s-note{margin-top:10px}
+/* 問い合わせ（S14、電話中心・フォームなし） */
+.s-contact{text-align:center}
+.s-contact h2{font-size:clamp(23px,5vw,30px);margin-bottom:14px}
+.s-contact-tel{display:block;margin:22px 0 6px;font-size:clamp(30px,8vw,44px);font-weight:900;color:var(--color-ink);text-decoration:none;letter-spacing:.02em}
+.s-contact .s-call{display:flex;width:fit-content;margin:18px auto 0}
+/* フッター（S15） */
+.s-footer{background:var(--color-main-dark);color:var(--color-on-dark);padding:40px 0}
+.s-footer .s-logo-name{color:var(--color-on-dark)}
+.s-footer-logo{display:flex;align-items:center;gap:10px}
+.s-footer p{margin-top:8px;font-size:14px}
+.s-demo-foot{margin-top:18px;font-weight:700}
+@media(max-width:700px){
+.s-section{padding:var(--space-section-mobile) 0}
+.s-hero{padding:40px 0 48px}
+.s-header-in{gap:12px}
+.s-call{padding:8px 16px}
+}
