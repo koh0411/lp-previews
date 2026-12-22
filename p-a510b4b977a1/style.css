@@ -99,7 +99,7 @@ svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.9;st
 .d-hero h1{font-size:44px;line-height:1.28;font-weight:800;letter-spacing:.01em;color:var(--color-ink)}
 .d-h1-area{display:block}
 .d-h1-mark{color:color-mix(in srgb,var(--color-accent) 42%,var(--color-main-dark))}
-.d-hero-sub{margin-top:16px;font-size:16px;color:var(--color-muted)}
+.d-hero-sub{margin-top:16px;font-size:16px;color:var(--color-text)}
 .d-hero-cta{margin-top:30px}
 .d-call-pill{display:inline-flex;align-items:center;gap:8px;background:var(--color-cta);color:var(--color-cta-text);text-decoration:none;font-weight:700;font-size:16px;padding:14px 30px;border-radius:999px}
 .d-call-pill svg{width:18px;height:18px}
@@ -115,7 +115,7 @@ svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.9;st
 .d-feature-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--color-accent-soft);color:var(--color-ink);flex:none}
 .d-feature-icon svg{width:21px;height:21px}
 .d-feature h2{font-size:16.5px;font-weight:800;color:var(--color-ink)}
-.d-feature p{font-size:14px;color:var(--color-muted)}
+.d-feature p{font-size:14px;color:var(--color-text)}
 /* セクション共通 (FVより下は推定構成。密度は本家の空気感に合わせて軽く) */
 .d-section{padding:60px 0}
 .d-section.alt{background:var(--color-section-alt)}
@@ -128,7 +128,7 @@ svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.9;st
 .d-service-icon{display:flex;align-items:center;justify-content:center;width:46px;height:46px;flex:none;border-radius:50%;background:var(--color-accent-soft);color:var(--color-ink)}
 .d-service-icon svg{width:24px;height:24px}
 .d-service h3{font-size:16.5px;font-weight:800;color:var(--color-ink);margin-bottom:4px}
-.d-service p{font-size:14.5px;color:var(--color-muted)}
+.d-service p{font-size:14.5px;color:var(--color-text)}
 /* 料金 (D07、金額は表示例明記の区画にだけ置く) */
 .d-example-tag{display:inline-block;background:var(--color-accent-soft);color:var(--color-ink);font-size:12.5px;font-weight:700;border-radius:6px;padding:3px 10px;margin-bottom:12px}
 .d-price-list{border:1px solid var(--color-line);border-radius:12px;overflow:hidden;background:var(--color-paper)}
@@ -136,13 +136,13 @@ svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.9;st
 .d-price-row:last-child{border-bottom:none}
 .d-price-row span{font-weight:700;color:var(--color-ink)}
 .d-price-row strong{font-size:20px;font-weight:800;color:var(--color-ink);white-space:nowrap}
-.d-note{margin-top:16px;font-size:14px;color:var(--color-muted)}
+.d-note{margin-top:16px;font-size:14px;color:var(--color-text)}
 /* 会社情報 (D11、拠点と営業時間の2箱) */
 .d-area-grid{display:grid;grid-template-columns:1fr;gap:24px}
 .d-area-grid.two{grid-template-columns:1fr 1fr}
 .d-area-box{background:var(--color-paper);border:1px solid var(--color-line);border-radius:12px;padding:22px}
 .d-area-box h3{font-size:16px;font-weight:800;color:var(--color-ink);margin-bottom:10px}
-.d-area-box p,.d-area-box li{font-size:14.5px;color:var(--color-muted)}
+.d-area-box p,.d-area-box li{font-size:14.5px;color:var(--color-text)}
 .d-hours{list-style:none;padding:0}
 .d-hours li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--color-line);padding:5px 0}
 .d-hours li:last-child{border-bottom:none}
