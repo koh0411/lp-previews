@@ -1,0 +1,175 @@
+:root{
+--bar-height:102px;
+--color-accent:#ee7421;
+--color-accent-pale:#FDEEE4;
+--color-accent-soft:#FCE6D7;
+--color-bar-bg:#fffffffa;
+--color-bg-1:#E4F3F9;
+--color-bg-2:#F9FCFE;
+--color-bg-3:#FDF1E9;
+--color-border-strong:#A8D7ED;
+--color-check-border:#95CFE8;
+--color-cta:#ee7421;
+--color-cta-text:#1A1A1A;
+--color-dot:#3ea7d633;
+--color-frame-border:#FFFFFF;
+--color-ink:#23272B;
+--color-line:#D8EDF7;
+--color-line-soft:#E2F2F9;
+--color-main:#3ea7d6;
+--color-main-dark:#1D6789;
+--color-muted:#5E8CA1;
+--color-on-dark:#1A1A1A;
+--color-paper:#FFFFFF;
+--color-pink-pale:#FDF1E9;
+--color-pink-soft:#FCEADE;
+--color-section-alt:#E2EAE5;
+--color-text:#30353A;
+--ease:cubic-bezier(.16,1,.3,1);
+--font-base:"Noto Sans JP","Hiragino Sans","游ゴシック",Meiryo,sans-serif;
+--font-h1:clamp(25px,7.5vw,64px);
+--font-h2:clamp(19px,5.35vw,36px);
+--font-weight-body:400;
+--font-weight-head:800;
+--line-height:1.9;
+--motion-hero-duration:28s;
+--motion-page-duration:40s;
+--motion-scale:1.06;
+--motion-zoom-duration:8s;
+--radius-button:999px;
+--radius-card:20px;
+--radius-frame:30px;
+--shadow-bar:0 -8px 30px #1D678912;
+--shadow-button:0 8px 18px #0000002b;
+--shadow-card:0 12px 32px #1D678914;
+--shadow-frame:0 24px 60px #1D678921;
+--shadow-link:0 6px 16px #1D678917;
+--shadow-photo:0 16px 36px #1D678922;
+--space-section:84px;
+--space-section-mobile:72px;
+--tap-min:48px;
+--transition-ui:.25s;
+}
+/* ブロック方式 showup-direct プリセット用CSS。
+   形の正本は Show Up Online 本家が公開しているデモ画像3件
+   (Mesa Plumbing / Bright Spark Electrical / Desert Air Conditioning) を
+   2026-12-22 に直接観測した内容 (SHOWUP_COPY_SPEC.md 2026-12-22 追補)。
+   copy-02 / demo-simple 経由の二段写しではなく、本家の公開デモから
+   直接読み取った形を実装する:
+   - ヘッダーは白地。ロゴマークは淡色チップ (角丸四角)。電話ボタンは
+     角丸の四角 (ピルではない)
+   - ヒーロー型Bは淡色の平たいパネル + 写真57%。パネル左端に主色の
+     細い縦ストライプ (Mesa)。写真の左端は斜めに切れる (Mesa)
+   - ヒーローの CTA は完全なピル型 (Mesa / Desert Air)
+   - 特徴カードはヒーロー直下に白地のまま並ぶ (帯セクションなし)。
+     アイコン (淡色の円チップ) はラベルの左に横並び
+   色はすべてCSS変数経由 (直書き禁止、組み立て器が検査)。会社色が
+   拾えない場合はフォールバックテーマの変数がそのまま当たる。
+   見出しの色付き1語は、淡色パネル上ではテーマの accent が淡すぎるため、
+   accent を主色濃色側へ寄せた派生色を color-mix で作る (変数の追加は
+   しない)。グラデーション装飾・窓枠フレーム・背景モーションは入れない。 */
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-paper);color:var(--color-text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+h1,h2,h3,strong{color:var(--color-ink);font-weight:800}
+svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.banner{background:var(--color-ink);color:var(--color-paper);text-align:center;font-size:12.5px;padding:7px 12px;letter-spacing:.02em}
+/* ヘッダー (D02、白地・ロゴマークは淡色チップ・電話ボタンは角丸四角) */
+.d-header{background:var(--color-paper)}
+.d-header-in{display:flex;align-items:center;gap:28px;height:68px}
+.d-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.d-logo-mark{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:var(--color-accent-soft);color:var(--color-ink);flex:none}
+.d-logo-mark svg{width:24px;height:24px}
+.d-logo-name{font-size:21px;font-weight:800;color:var(--color-ink);letter-spacing:.04em}
+.d-nav{display:none;gap:26px;margin-left:auto}
+@media(min-width:861px){.d-nav{display:flex}}
+.d-nav a{text-decoration:none;font-size:14.5px;font-weight:600;color:var(--color-muted)}
+.d-nav a:hover{color:var(--color-ink)}
+.d-call-head{display:inline-flex;align-items:center;gap:8px;background:var(--color-cta);color:var(--color-cta-text);text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 20px;border-radius:10px;flex:none;margin-left:auto}
+.d-nav + .d-call-head{margin-left:0}
+.d-call-head svg{width:17px;height:17px}
+/* ヒーロー (D03、型B: 淡色パネル + 左端ストライプ + 斜めに切れる写真) */
+.d-hero{display:grid;grid-template-columns:1fr;background:var(--color-section-alt)}
+.d-hero.has-photo{grid-template-columns:43fr 57fr}
+.d-hero-copy{border-left:6px solid var(--color-main);display:flex;flex-direction:column;justify-content:center;padding:54px 40px 54px max(26px,calc((100vw - 1120px)/2 + 20px))}
+.d-badge{align-self:flex-start;background:var(--color-paper);border:1px solid var(--color-line);color:var(--color-ink);font-size:13px;font-weight:700;padding:4px 14px;border-radius:999px;margin-bottom:20px}
+.d-hero h1{font-size:44px;line-height:1.28;font-weight:800;letter-spacing:.01em;color:var(--color-ink)}
+.d-h1-area{display:block}
+.d-h1-mark{color:color-mix(in srgb,var(--color-accent) 42%,var(--color-main-dark))}
+.d-hero-sub{margin-top:16px;font-size:16px;color:var(--color-text)}
+.d-hero-cta{margin-top:30px}
+.d-call-pill{display:inline-flex;align-items:center;gap:8px;background:var(--color-cta);color:var(--color-cta-text);text-decoration:none;font-weight:700;font-size:16px;padding:14px 30px;border-radius:999px}
+.d-call-pill svg{width:18px;height:18px}
+.d-call-pill.light{background:var(--color-paper);color:var(--color-ink)}
+.d-hero-photo{position:relative;min-height:340px;clip-path:polygon(8% 0,100% 0,100% 100%,0 100%)}
+.d-hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.d-hero-photo figcaption{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.62);color:var(--color-paper);font-size:11.5px;line-height:1.5;padding:5px 10px;border-radius:6px;max-width:calc(100% - 24px)}
+/* 特徴カード (D04、ヒーロー直下・白地のまま・アイコンはラベルの左) */
+.d-features{background:var(--color-paper);padding:30px 0 6px}
+.d-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.d-feature{background:var(--color-paper);border:1px solid var(--color-line);border-radius:12px;padding:18px 20px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.d-feature-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.d-feature-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--color-accent-soft);color:var(--color-ink);flex:none}
+.d-feature-icon svg{width:21px;height:21px}
+.d-feature h2{font-size:16.5px;font-weight:800;color:var(--color-ink)}
+.d-feature p{font-size:14px;color:var(--color-text)}
+/* セクション共通 (FVより下は推定構成。密度は本家の空気感に合わせて軽く) */
+.d-section{padding:60px 0}
+.d-section.alt{background:var(--color-section-alt)}
+.d-head{margin-bottom:28px}
+.d-en{font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--color-muted)}
+.d-head h2{font-size:27px;font-weight:800;color:var(--color-ink);margin-top:4px}
+/* サービス (D05) */
+.d-service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.d-service{display:flex;gap:16px;border:1px solid var(--color-line);border-radius:12px;padding:20px;background:var(--color-paper)}
+.d-service-icon{display:flex;align-items:center;justify-content:center;width:46px;height:46px;flex:none;border-radius:50%;background:var(--color-accent-soft);color:var(--color-ink)}
+.d-service-icon svg{width:24px;height:24px}
+.d-service h3{font-size:16.5px;font-weight:800;color:var(--color-ink);margin-bottom:4px}
+.d-service p{font-size:14.5px;color:var(--color-text)}
+/* 料金 (D07、金額は表示例明記の区画にだけ置く) */
+.d-example-tag{display:inline-block;background:var(--color-accent-soft);color:var(--color-ink);font-size:12.5px;font-weight:700;border-radius:6px;padding:3px 10px;margin-bottom:12px}
+.d-price-list{border:1px solid var(--color-line);border-radius:12px;overflow:hidden;background:var(--color-paper)}
+.d-price-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:17px 22px;border-bottom:1px solid var(--color-line)}
+.d-price-row:last-child{border-bottom:none}
+.d-price-row span{font-weight:700;color:var(--color-ink)}
+.d-price-row strong{font-size:20px;font-weight:800;color:var(--color-ink);white-space:nowrap}
+.d-note{margin-top:16px;font-size:14px;color:var(--color-text)}
+/* 会社情報 (D11、拠点と営業時間の2箱) */
+.d-area-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.d-area-grid.two{grid-template-columns:1fr 1fr}
+.d-area-box{background:var(--color-paper);border:1px solid var(--color-line);border-radius:12px;padding:22px}
+.d-area-box h3{font-size:16px;font-weight:800;color:var(--color-ink);margin-bottom:10px}
+.d-area-box p,.d-area-box li{font-size:14.5px;color:var(--color-text)}
+.d-hours{list-style:none;padding:0}
+.d-hours li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--color-line);padding:5px 0}
+.d-hours li:last-child{border-bottom:none}
+/* 口コミ (D09、評価サマリーのみ) */
+.d-review-card{background:var(--color-paper);border:1px solid var(--color-line);border-radius:12px;padding:28px;text-align:center}
+.d-score{font-size:19px;font-weight:800;color:var(--color-ink)}
+.d-review-card .d-note{margin-top:8px;font-size:13.5px}
+/* 問い合わせ (D14、濃色面・電話中心・フォームなし) */
+.d-contact{background:var(--color-ink);color:var(--color-paper);text-align:center}
+.d-contact h2{font-size:27px;font-weight:800;color:var(--color-paper);margin-bottom:10px}
+.d-contact p{color:rgba(255,255,255,.85);font-size:15.5px}
+.d-contact-tel{display:block;margin:20px 0 4px;font-size:38px;font-weight:800;letter-spacing:.04em;color:var(--color-paper);text-decoration:none}
+.d-contact .d-call-pill{margin-top:22px}
+/* フッター (D15) */
+.d-footer{background:var(--color-main-dark);color:color-mix(in srgb,var(--color-paper) 68%,var(--color-main-dark));padding:36px 0 28px;font-size:13.5px}
+.d-footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.d-footer .d-logo-mark{background:rgba(255,255,255,.12);color:var(--color-paper)}
+.d-footer .d-logo-name{color:var(--color-paper);font-size:18px}
+.d-footer p{margin-bottom:6px}
+.d-demo-foot{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);color:color-mix(in srgb,var(--color-paper) 55%,var(--color-main-dark))}
+@media(max-width:860px){
+.d-header-in{gap:14px}
+.d-hero,.d-hero.has-photo{grid-template-columns:1fr}
+.d-hero-photo{order:-1;min-height:250px;height:250px;clip-path:none}
+.d-hero-copy{padding:36px 22px 42px}
+.d-hero h1{font-size:31px}
+.d-feature-grid,.d-service-grid,.d-area-grid.two{grid-template-columns:1fr}
+.d-section{padding:44px 0}
+.d-contact-tel{font-size:30px}
+}
